@@ -1,0 +1,6 @@
+Paletas de colores:
+
+# F5F5F5
+# DFF1F1
+# BBD5DA
+# FF0000

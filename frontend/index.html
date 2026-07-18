@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no"
+    />
+    <title>Spotea</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="hero">
+      <section class="panel mobile-only" id="home-screen">
+        <p class="eyebrow">MVP móvil</p>
+        <h1>Spotea</h1>
+        <p class="lead">
+          Crea un grupo, únete con un código y lanza tu primer spoteo de forma rápida.
+        </p>
+
+        <div class="status-bar">
+          <button id="health-button" type="button">Comprobar backend</button>
+          <p id="status" class="status">Esperando la primera comprobación…</p>
+        </div>
+
+        <div class="mobile-groups-section">
+          <div class="mobile-actions-card">
+            <h2 class="mobile-section-title">Grupos</h2>
+            <p id="group-card-alert" class="group-card-alert hidden" role="alert"></p>
+            <form id="mobile-group-action-form" class="mobile-group-form">
+              <div class="mobile-group-input-stack">
+                <h3 id="mobile-group-mode-title" class="mobile-group-mode-title hidden">Crear nuevo grupo</h3>
+                <label class="sr-only" for="mobile-group-input">Acción del grupo</label>
+                <input
+                  id="mobile-group-input"
+                  name="groupInput"
+                  type="text"
+                  maxlength="50"
+                  placeholder="Código del grupo [ABC123]"
+                  required
+                />
+              </div>
+
+              <div class="mobile-group-actions-row">
+                <button id="mobile-join-button" type="submit">Unirse</button>
+                <button id="mobile-toggle-create-button" type="button">Crear grupo</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel mobile-only hidden" id="group-screen">
+        <div class="group-header">
+          <button id="back-button" type="button">← Volver</button>
+          <p class="eyebrow">Grupo activo</p>
+          <h1 id="group-name"></h1>
+          <p class="lead">Código: <strong id="group-code"></strong></p>
+        </div>
+
+        <section class="stack">
+          <h2>Spoteos</h2>
+          <ul id="spoteo-list" class="spoteo-list"></ul>
+          <p id="empty-spoteos" class="muted">Aún no hay spoteos. Crea el primero.</p>
+        </section>
+
+        <form id="new-spoteo-form" class="stack">
+          <h2>Crear nuevo spoteo</h2>
+          <label>
+            Nombre del spoteo
+            <input name="name" type="text" placeholder="Coches amarillos" required />
+          </label>
+          <label>
+            Descripción
+            <textarea name="description" rows="3" placeholder="Encuentra coches de este color"></textarea>
+          </label>
+          <button type="submit">Crear spoteo</button>
+        </form>
+      </section>
+
+      <section class="panel desktop-only" aria-label="Landing para escritorio">
+        <p class="eyebrow">Versión móvil</p>
+        <h1>Prueba Spotea desde tu teléfono</h1>
+        <p class="lead">
+          Esta experiencia está pensada para móviles y tablets. En ordenadores mostramos una landing simple para invitar a tus amigos a probar la app en dispositivos táctiles.
+        </p>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
