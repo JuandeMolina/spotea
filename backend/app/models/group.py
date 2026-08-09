@@ -15,6 +15,7 @@ class Group(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     spoteos = relationship('Spoteo', back_populates='group', cascade='all, delete-orphan')
+    memberships = relationship('Membership', back_populates='group', cascade='all, delete-orphan')
 
     def to_dict(self):
         return {

@@ -15,15 +15,14 @@ def generate_group_code(length=6):
 
 from .group import Group
 from .spoteo import Spoteo
+from .user import User
+from .membership import Membership
 
 __all__ = [
     'Base',
     'Group',
+    'Membership',
     'Spoteo',
+    'User',
     'generate_group_code',
 ]
-
-
-
-
-

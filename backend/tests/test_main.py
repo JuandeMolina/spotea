@@ -9,11 +9,20 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from app import app
+from app.db import engine
+from app.models import Base
 
 
 class MainRoutesTestCase(unittest.TestCase):
     def setUp(self):
+        Base.metadata.drop_all(bind=engine)
+        Base.metadata.create_all(bind=engine)
         self.client = app.test_client()
+        # La mayoría de rutas ahora requieren sesión iniciada.
+        self.client.post(
+            '/api/auth/register',
+            json={'email': 'user@uni.es', 'password': 'clave-segura', 'display_name': 'Usuario'},
+        )
 
     def test_health_route_returns_status(self):
         response = self.client.get('/api/health')
@@ -58,6 +67,12 @@ class MainRoutesTestCase(unittest.TestCase):
         data = response.get_json()
         self.assertEqual(len(data['spoteos']), 1)
         self.assertEqual(data['spoteos'][0]['name'], 'Coches amarillos')
+
+    def test_group_routes_require_login(self):
+        self.client.post('/api/auth/logout')
+
+        response = self.client.post('/api/groups', json={'name': 'Sin sesión'})
+        self.assertEqual(response.status_code, 401)
 
 
 if __name__ == '__main__':
